@@ -8,13 +8,13 @@ When I find myself giving an agent the same instructions across projects, I turn
 
 | Skill | When I use it | Requires |
 | --- | --- | --- |
-| [`$manager`](skills/manager/SKILL.md) | When I want a separate agent to plan the work, guide the coders, and verify the result before they finish. | Subagent support |
+| [`manager`](skills/manager/SKILL.md) | When I want a separate agent to plan the work, guide the coders, and verify the result before they finish. | Subagent support |
 
 Each folder in [skills/](skills/) contains one skill. Open its `SKILL.md` to see the exact instructions the agent follows.
 
 ## Install a skill in Codex
 
-Pick a skill from the table and ask Codex to install it using its GitHub folder URL. For example, to install `$manager`, run this in Codex.
+Pick a skill from the table and ask Codex to install it using its GitHub folder URL. For example, to install `manager`, run this in Codex.
 
 ```text
 $skill-installer install https://github.com/abg-ub/abg-skills/tree/main/skills/manager
@@ -50,8 +50,8 @@ fi
 Start a new Codex session and mention the skill by name alongside your task.
 
 ```text
-$manager Fix the cart bug where setting quantity to zero resets it to one.
+manager, fix the cart bug where setting quantity to zero resets it to one.
 Verify that missing quantities still default to one.
 ```
 
-In this example, the manager checks both cases independently and sends any failures back to the coder. It only runs when you explicitly invoke `$manager`.
+In this example, the manager checks both cases independently and sends any failures back to the coder. You can also say “use manager” or invoke `$manager` explicitly.

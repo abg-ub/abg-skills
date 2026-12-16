@@ -1,6 +1,6 @@
 ---
 name: manager
-description: Use when the user invokes $manager to appoint an independent technical manager who directs coding agents, investigates blockers, and approves the integrated result.
+description: Use when the user starts a coding request with "manager" or "$manager", says "use manager", or asks for an independent manager to supervise coding agents and approve the result. Ignore incidental references to managers such as package managers or job titles.
 ---
 
 # Manager
