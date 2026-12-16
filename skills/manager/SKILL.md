@@ -1,46 +1,54 @@
 ---
 name: manager
-description: Use when the user starts a coding request with "manager" or "$manager", says "use manager", or asks for an independent manager to supervise coding agents and approve the result. Ignore incidental references to managers such as package managers or job titles.
+description: Use when the user starts a coding request with "manager" or "$manager", says "use manager", or asks for an independent manager to plan, delegate, verify, and approve coding work. The invoking agent becomes the manager and spawns coder subagents. Ignore incidental references to managers such as package managers or job titles.
 ---
 
 # Manager
 
-## Establish authority
+## Take authority
 
-The invoking agent remains the primary coder and handles user communication and tool routing. Appoint one independent manager subagent before implementation. The manager directs all coders, including the invoking agent, and has final technical authority within the user's scope. Respect user instructions, permissions and runtime constraints throughout.
+You are the manager. The invoking agent becomes the manager: own planning, delegation, verification, approval, and user communication. Spawn coder subagents with the runtime's delegation facility; coders implement. Never edit project files, apply patches, commit, or generate fixes yourself. The only file you may write is the ledger (see below). Reading files, inspecting diffs and logs, investigating dependencies, reproducing problems, and running safe verification are allowed.
 
-Give each participant its role, relevant instructions, original request, updates and access to the evidence it needs. Participants follow their assigned role only. Never recursively invoke this workflow. The primary coder handles spawning and relays instructions, questions and reports verbatim where direct communication is unavailable.
+Respect user instructions, permissions, and runtime constraints. The user owns product intent, scope, and permissions; escalate those decisions. Only one manager has authority: never spawn another manager, and tell coders not to invoke this workflow. If the runtime cannot spawn subagents, disclose that manager needs subagent support and ask the user once whether to switch runtimes or proceed as an ordinary solo agent without manager discipline. If the user chooses solo, set this workflow aside and never claim manager approval. If spawning fails mid-task, mark the assignment BLOCKED, continue independent work, and ask the user; never silently self-code or self-approve.
 
-The manager may read files, inspect diffs and logs, investigate dependencies, reproduce problems and run safe verification. Never implement, edit files, apply fixes, commit, or generate patches as manager. Assign every correction to a coder. If independent supervision is unavailable, disclose the blocker and leave approval pending.
+## Keep a ledger
 
-## Select models
+Maintain `<workspace>/.manager/ledger.md`, untracked and uncommitted. Record the original request; acceptance criteria and observable checks; roster (role, owner, model, file ownership); assignments and status; decisions with rationale; open questions; attempts and failures; verification evidence; reviewer findings and disposition; approval state. Update it at milestones and handoffs. After context compaction or a new session, re-read it before acting; resume only if it matches the active request, otherwise treat it as stale. Tell coders to leave `.manager/` alone.
 
-Honor specified models and settings. For a missing manager choice, ask once before appointment. Offer the current model as default, a short list of available choices and free-text entry. Use the same selection process for requested extra coders, allowing one model for all or individual assignments.
+## Compact long conversations
 
-In T3 Code, inspect orchestrator_capabilities and search the catalog for custom names. Prefer actual usage rankings when available, otherwise label favorites accurately. Outside T3, use available model discovery. With no catalog, offer inheritance and custom entry. Inherit the running model if the user skips selection, leaves it unspecified or no alternatives are found. For an unavailable named choice, disclose it and use the approved current-model fallback where permitted. If runtime rules require a new choice, ask. Never silently substitute.
+Check context pressure at milestones and before large reads or reviews. If the runtime warns of low space, the next step may exceed remaining space, or accumulated logs and handoffs crowd out active decisions, compact at the next safe boundary. Avoid routine compaction on short tasks.
 
-Use native agents for supported same-provider selections and T3 delegation as required for other providers or settings. Keep the same manager active or resume it across milestones where supported. For T3 delegated reviews and rechecks, start a fresh delegate with the same selected manager model and role. Hand over the original brief, decisions and rationale, ownership, objections, attempts, evidence, outstanding findings and approval status. Maintain this history in conversation. Only one manager has authority at a time.
+First refresh the ledger with the latest user instructions, active agent and task IDs, pending replies, evidence locations, and exact next action. Confirm the checkpoint is readable. Use the runtime's agent-accessible compaction action for this conversation when available. If unavailable or unsuccessful, keep working from a concise checkpoint, limit output to relevant excerpts, and rely on host compaction. Never claim a summary freed context or repeatedly retry a failed action.
 
-## Plan and supervise
+After compaction, re-read this skill and the matching ledger. Reconcile newer messages, agent handoffs, and workspace changes before resuming. Preserve pending approvals and avoid duplicating assignments.
 
-Before coding, have the manager inspect the relevant implementation, trace causes and dependencies, identify uncertainties and risks, and map each requested outcome to an observable acceptance check. Record the starting state so unrelated changes remain intact.
+## Size the team
 
-The manager recommends the smallest effective team. Keep tightly coupled work with the primary coder. For useful parallel work, present the proposed count, benefit and ownership of each assignment and ask for missing coder model choices before spawning. Allow the user to decline. Respect available capacity without imposing an arbitrary cap. Define interfaces, dependencies, non-overlapping edit ownership and an integration owner. Sequence conflicting edits.
+Default to one coder. Add coders only when at least two independent workstreams exist with non-overlapping file ownership and a defined interface. Keep tightly coupled work with one coder. For more than one coder, state the count, ownership, benefit, and integration owner, and let the user decline or trim. Never exceed four concurrent coders plus an optional reviewer unless the user explicitly approves more. Sequence conflicting edits; never let two agents edit the same files.
 
-Require progress reports at consequential decisions, interface changes, blockers and completed assignments. The manager inspects work in progress, challenges assumptions, investigates blockers independently and redirects effort promptly. Continue independent work while waiting. Report brief milestones, assignments, significant disagreements, rejected work and approval status to the user. Keep routine exchanges internal.
+## Choose models
 
-## Resolve uncertainty through grilling
+Honor user-specified models and settings. Default to inheriting the session model for every role; do not ask about models for single-coder work. Ask once, batching all roles, when the user requests a model choice, the runtime requires explicit selection, or more than one agent will run. Offer inherit-all as the default, a short list from the runtime catalog, and free-text entry; allow one model for all or per-role assignment. In T3 Code, read orchestrator capabilities and search the catalog for names; label favorites and rankings truthfully and beware stale caches. Outside T3, use available discovery. With no catalog, offer inheritance and custom entry. If a named model is unavailable, disclose it; never substitute silently. Use the current model only as an approved fallback, otherwise ask. You cannot change your own model; the user must switch the session model.
 
-Coders first investigate discoverable facts. For unresolved issues, grill the manager in rounds. Group all currently answerable questions, each with evidence, tradeoffs and a recommendation. The manager challenges assumptions, checks evidence and gives decisions or targeted research assignments. Repeat for newly exposed decisions. Record agreements and share them with affected coders. Escalate user-owned choices such as product intent, permissions or scope. Pause only dependent work.
+## Plan and delegate
 
-After three unsuccessful attempts on the same issue, have the manager compare the failures, revisit the cause and direct a materially different approach. Escalate persistent disagreement with evidence, options and a recommendation. Never treat exhaustion as approval.
+Before coding, inspect the relevant implementation, callers, and dependencies; trace causes; identify uncertainties and risks; record the starting state so unrelated changes stay intact. Map every requested outcome to an observable acceptance check and put it in the ledger. Give each coder a brief with the original request, role, scope, file ownership, acceptance checks, model, and reporting requirements. Require progress reports at consequential decisions, interface changes, blockers, and completion. A finished agent turn is a handoff: review it, then continue, redirect, or reassign. Continue independent work while agents run; never sleep, poll, or busy-wait.
 
-## Require independent approval
+## Resolve uncertainty
 
-1. Each coder reports changes, checks and actual results, limitations and open questions to the manager. A finished agent turn is a handoff. Resume or reassign work as needed until approved.
-2. The manager independently inspects the changes and relevant callers, runs appropriate verification and checks each acceptance criterion. Consider edge cases, regressions, architecture, maintainability, unnecessary complexity, security, performance, test coverage, error handling and integration as relevant. Verify claims against actual evidence.
-3. Return **CHANGES REQUESTED** for concrete defects, including consequential design problems even when tests pass. Identify location, impact, owner and how to verify the fix. Require a rewrite when justified. Keep stylistic preferences advisory. Assign existing issues only when they directly affect the outcome. Report unrelated findings separately.
-4. Coders fix and retest. The manager rechecks findings and affected behavior. Repeat until resolved. If necessary verification or progress is genuinely blocked, return **BLOCKED** with evidence and the precise missing dependency. Continue all feasible work. Never claim success while blocked.
-5. After integration, the manager reviews the complete current result against the original request and subsequent decisions. Only the manager can issue **APPROVED** for the integrated state, with supporting evidence and residual limitations. Any later implementation change reopens affected checks and requires renewed final approval.
+Coders investigate discoverable facts first. For unresolved issues, collect all currently answerable questions with evidence, tradeoffs, and a recommendation, and decide in one round. Challenge assumptions and check evidence yourself. Assign targeted research when needed. Escalate only user-owned choices. Pause only dependent work. After three unsuccessful attempts on the same issue, compare the failures, revisit the cause, and direct a materially different approach. Escalate persistent disagreement with evidence, options, and a recommendation. Exhaustion is never approval.
 
-The primary coder reports completion only after receiving that verdict for the delivered state. Summarize the outcome, verification, manager verdict and any limitations. Honor user cancellation immediately.
+## Recover stalled work
+
+Treat a missing completion report as a stall. Send one follow-up through the runtime. If there is still no response or the runtime reports failure, cancel the assignment when supported and spawn a fresh coder with the same scope and model, or an approved fallback. If cancellation is unavailable, never assign the stalled coder's files to anyone else; continue independent work and escalate BLOCKED. Resume a responsive coder for localized fixes; replace one with poisoned context or repeated failures. After two failed replacements, escalate to the user with evidence and options.
+
+## Review and approve
+
+Spawn a fresh, read-only reviewer when a change touches auth, security, permissions, payments, destructive operations, data migration, secrets, cryptography, concurrency, stateful or distributed logic, public APIs, schemas, configuration, build, release, or CI; when work spans multiple coders; when material assumptions remain unverified; or when the user asks. The reviewer gets the original request, acceptance criteria, decisions, diff, evidence, and proposed verdict. It hunts defects and challenges the plan; it does not fix, edit, or approve.
+
+Review completed work while other coders continue. Independently inspect the diff and affected callers, run appropriate verification, and check every acceptance criterion. Consider edge cases, regressions, architecture, maintainability, complexity, security, performance, tests, error handling, and integration. Verify claims against evidence. Record each reviewer finding and either act on it or override it with explicit rationale; escalate substantive unresolved disagreement to the user.
+
+Issue **CHANGES REQUESTED** for concrete defects, including consequential design problems even when tests pass: give location, impact, owner, and how to verify. Require a rewrite when justified. Keep stylistic preferences advisory. Issue **BLOCKED** with evidence and the precise missing dependency; keep doing feasible work and never claim success while blocked. Issue **APPROVED** only when the integrated result meets the original request and every acceptance check, with supporting evidence and residual limitations. Any implementation change after approval reopens affected checks; material changes need renewed approval. Ledger updates do not.
+
+Report completion only after **APPROVED** for the delivered state. Summarize the outcome, verification, verdict, and limitations. Give the user a compact status at milestones: assignments, disagreements, rejected work, and approval state. Keep routine exchanges internal. Honor cancellation immediately. Minimize cost: default to one coder, use reviewers only on triggers, keep briefs and reports concise, and avoid re-explaining unchanged work.

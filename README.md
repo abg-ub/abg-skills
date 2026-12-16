@@ -8,7 +8,7 @@ When I find myself giving an agent the same instructions across projects, I turn
 
 | Skill | When I use it | Requires |
 | --- | --- | --- |
-| [`manager`](skills/manager/SKILL.md) | When I want a separate agent to plan the work, guide the coders, and verify the result before they finish. | Subagent support |
+| [`manager`](skills/manager/SKILL.md) | When I want the agent I'm talking to to act as manager: plan the work, spawn coders, and verify the result before it ships. | Subagent support |
 
 Each folder in [skills/](skills/) contains one skill. Open its `SKILL.md` to see the exact instructions the agent follows.
 
@@ -47,11 +47,13 @@ fi
 
 ## Use a skill
 
-Start a new Codex session and mention the skill by name alongside your task.
+Start a new session in your agent and mention the skill by name alongside your task.
 
 ```text
 manager, fix the cart bug where setting quantity to zero resets it to one.
 Verify that missing quantities still default to one.
 ```
 
-In this example, the manager checks both cases independently and sends any failures back to the coder. You can also say “use manager” or invoke `$manager` explicitly.
+In this example, the agent you address becomes the manager: it plans the fix, sends the coding to a coder subagent, and independently checks both cases before reporting back. You can also say “use manager” or invoke `$manager` explicitly.
+
+The manager checkpoints long tasks in `.manager/ledger.md` and requests conversation compaction when context runs low and the host supports it. Otherwise it keeps summaries short and relies on the host to compact. Add `.manager/` to your global gitignore if you don't want it in `git status`.

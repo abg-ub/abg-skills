@@ -1,6 +1,6 @@
 interface:
   display_name: "Manager"
-  short_description: "Supervise coders and require independent approval"
+  short_description: "Manage coding work: plan, delegate, verify, approve"
 
 policy:
   allow_implicit_invocation: true
