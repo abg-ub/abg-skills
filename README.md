@@ -8,6 +8,7 @@ When I find myself giving an agent the same instructions across projects, I turn
 
 | Skill | When I use it | Requires |
 | --- | --- | --- |
+| [`concise-code`](skills/concise-code/SKILL.md) | Implement features and fixes with simple, readable code and targeted edge-case checks. | None |
 | [`manager`](skills/manager/SKILL.md) | When I want the agent I'm talking to to act as manager: plan the work, spawn coders, and verify the result before it ships. | Subagent support |
 | [`optimize`](skills/optimize/SKILL.md) | Simplify code, merge unnecessary components and reduce runtime work. Use `$optimize` for the current diff or `$optimize src/cart` for a specific target. | None |
 
