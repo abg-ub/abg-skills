@@ -9,6 +9,7 @@ When I find myself giving an agent the same instructions across projects, I turn
 | Skill | When I use it | Requires |
 | --- | --- | --- |
 | [`manager`](skills/manager/SKILL.md) | When I want the agent I'm talking to to act as manager: plan the work, spawn coders, and verify the result before it ships. | Subagent support |
+| [`optimize`](skills/optimize/SKILL.md) | Simplify code, merge unnecessary components and reduce runtime work. Use `$optimize` for the current diff or `$optimize src/cart` for a specific target. | None |
 
 Each folder in [skills/](skills/) contains one skill. Open its `SKILL.md` to see the exact instructions the agent follows.
 
