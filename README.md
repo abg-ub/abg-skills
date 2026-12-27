@@ -8,7 +8,6 @@ When I find myself giving an agent the same instructions across projects, I turn
 
 | Skill | When I use it | Requires |
 | --- | --- | --- |
-| [`concise-code`](skills/concise-code/SKILL.md) | Implement features and fixes with simple, readable code and targeted edge-case checks. | None |
 | [`manager`](skills/manager/SKILL.md) | When I want the agent I'm talking to to act as manager: plan the work, spawn coders, and verify the result before it ships. | Subagent support |
 | [`optimize`](skills/optimize/SKILL.md) | Simplify code, merge unnecessary components and reduce runtime work. Use `$optimize` for the current diff or `$optimize src/cart` for a specific target. | None |
 
@@ -62,6 +61,4 @@ For each new Git coding task, the manager creates a local `task/<short-slug>` br
 
 The current model manages and reviews every task. When model selection is available, the manager asks once per session for your preferred coder unless you already chose one. Coders investigate, implement and test. Large, risky or multi-coder changes get a fresh reviewer using the manager’s model by default. The manager records usage and cost when available.
 
-The manager assigns [`concise-code`](skills/concise-code/SKILL.md) only to coders, including during fixes. Install both skills for the full workflow. If a coder cannot access the skill, the manager includes the core guidance in the assignment. The manager and reviewers independently check for missed edge cases and lost validation. Coders add regression tests for confirmed defects when feasible.
-
-The manager tracks correction rounds, confirmed defects and available token totals in `.manager/ledger.md`. It checkpoints long tasks there and requests conversation compaction when context runs low and the host supports it. Otherwise it keeps summaries short and relies on the host to compact. Add `.manager/` to your global gitignore if you don't want it in `git status`.
+The manager checkpoints long tasks in `.manager/ledger.md` and requests conversation compaction when context runs low and the host supports it. Otherwise it keeps summaries short and relies on the host to compact. Add `.manager/` to your global gitignore if you don't want it in `git status`.
